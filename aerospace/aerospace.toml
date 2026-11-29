@@ -2,12 +2,11 @@
 # AeroSpace tiling window manager config
 #
 # Usual workflow this is tuned for:
-#   workspace 1 -> browser (single window)
-#   workspace 2 -> Ghostty (single window)
-#   workspace 3 -> flexible (browser / Finder / anything else)
-#   workspace 4 -> reading (books, obsidian)
-#   workspace 5 -> zed
-#   workspace 6 ->
+#   workspace 1 -> browser  (single window)
+#   workspace 2 -> Rex      (single window)
+#   workspace 3 -> zed      (single window)
+#   workspace 4 -> reading  (books, obsidian)
+#   workspace 5 ->
 #
 # Config schema version. See: https://nikitabobko.github.io/AeroSpace/guide#config-version
 config-version = 2
@@ -61,7 +60,6 @@ shift-alt-2 = 'workspace 2'
 shift-alt-3 = 'workspace 3'
 shift-alt-4 = 'workspace 4'
 shift-alt-5 = 'workspace 5'
-shift-alt-6 = 'workspace 6'
 
 # --- Move window to workspace ---
 alt-shift-cmd-1 = 'move-node-to-workspace 1'
@@ -69,7 +67,6 @@ alt-shift-cmd-2 = 'move-node-to-workspace 2'
 alt-shift-cmd-3 = 'move-node-to-workspace 3'
 alt-shift-cmd-4 = 'move-node-to-workspace 4'
 alt-shift-cmd-5 = 'move-node-to-workspace 5'
-alt-shift-cmd-6 = 'move-node-to-workspace 6'
 
 # --- Reload config ---
 alt-shift-r = 'reload-config'
@@ -85,12 +82,12 @@ alt-shift-r = 'reload-config'
 if.app-id = 'net.imput.helium'
 run = ['layout tiling']        # 'move-node-to-workspace 1'
 
-# Ghostty -> workspace 2
+# Rex -> workspace 2
 [[on-window-detected]]
 if.app-id = 'com.superlogical.rex'
-run = ['layout tiling', 'move-node-to-workspace 2']
+run = ['layout floating', 'move-node-to-workspace 2']
 
-# Zed -> workspace 5
+# Zed -> workspace 3
 [[on-window-detected]]
 if.app-id = 'dev.zed.Zed'
 run = ['layout tiling', 'move-node-to-workspace 3']
@@ -103,11 +100,6 @@ run = ['layout floating', 'move-node-to-workspace 4']
 [[on-window-detected]]
 if.app-id = 'com.apple.iBooksX'
 run = ['layout floating', 'move-node-to-workspace 4']
-
-# Firefox -> workspace 5
-[[on-window-detected]]
-if.app-id = 'org.mozilla.firefox'
-run = ['layout tiling', 'move-node-to-workspace 5']
 
 # --- Catch-all: everything else floats (must stay LAST) ---
 [[on-window-detected]]
