@@ -1,4 +1,4 @@
-local servers = { "pyrefly", "ruff", "gopls", "taplo", "lua_ls" }
+local servers = { "pyrefly", "ruff", "gopls", "taplo", "lua_ls", "zls" }
 return {
 	{ "mason-org/mason.nvim", opts = {} },
 	{

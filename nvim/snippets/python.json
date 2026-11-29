@@ -30,5 +30,19 @@
       "\tself._$1 = value$0"
     ],
     "description": "Property with setter"
+  },
+  "Dataclass": {
+    "prefix": "dc",
+    "body": ["@dataclass(slots=True)", "class ${1:Name}:", "    ${2:field}: ${3:str}$0"],
+    "description": "Dataclass (remember: from dataclasses import dataclass)"
+  },
+  "Frozen dataclass": {
+    "prefix": "dcf",
+    "body": [
+      "@dataclass(frozen=True, slots=True)",
+      "class ${1:Name}:",
+      "    ${2:field}: ${3:str}$0"
+    ],
+    "description": "Frozen dataclass"
   }
 }
